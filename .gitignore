@@ -1,0 +1,38 @@
+# ============ VeriCraft root .gitignore ============
+# (backend/ and frontend/ also have their own .gitignore files)
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output (Render builds this during deploy)
+dist/
+build/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+
+# Secrets / local env (backend/.env holds real keys — NEVER commit)
+.env
+backend/.env
+
+# Local database & runtime data
+*.db
+*.sqlite3
+instance/
+uploads/
+**/uploads/
+
+# Logs / OS / editor
+*.log
+.DS_Store
+Thumbs.db
+.flaskenv
+.idea/
+.vscode/

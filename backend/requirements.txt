@@ -1,0 +1,16 @@
+# VeriCraft Backend - Python/Flask
+Flask==3.0.3
+Werkzeug==3.0.6
+Flask-SQLAlchemy==3.1.1
+Flask-Migrate==4.0.7
+Flask-JWT-Extended==4.6.0
+Flask-Bcrypt==1.0.1
+Flask-Limiter==3.8.0
+Flask-CORS==4.0.1
+Flask-Talisman==1.1.0
+marshmallow==3.22.0
+python-dotenv==1.0.1
+requests==2.32.3
+psycopg2-binary==2.9.10
+cryptography==44.0.0
+gunicorn==23.0.0

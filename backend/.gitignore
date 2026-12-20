@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+instance/
+uploads/
+*.db
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.DS_Store

@@ -1,0 +1,63 @@
+:root {
+  --vc-green: #0f7a4d;
+  --vc-green-dark: #0a5c39;
+  --vc-gold: #e3a008;
+  --vc-bg: #f6f8f7;
+}
+
+body {
+  background: var(--vc-bg);
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.vc-brand-badge {
+  background: linear-gradient(135deg, var(--vc-green), var(--vc-green-dark));
+  color: #fff;
+  border-radius: 10px;
+  padding: 4px 10px;
+  margin-right: 8px;
+}
+
+.btn-vc {
+  background: var(--vc-green);
+  border-color: var(--vc-green);
+  color: #fff;
+}
+.btn-vc:hover {
+  background: var(--vc-green-dark);
+  border-color: var(--vc-green-dark);
+  color: #fff;
+}
+
+.card {
+  border-radius: 14px;
+  border: 1px solid #e7ece9;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.milestone-step {
+  border-left: 3px solid #dee2e6;
+  padding-left: 14px;
+  margin-bottom: 14px;
+}
+.milestone-step.approved { border-color: var(--vc-green); }
+.milestone-step.submitted { border-color: var(--vc-gold); }
+.milestone-step.rejected { border-color: #dc3545; }
+.milestone-step.pending { border-color: #adb5bd; }
+
+.status-pill {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.hero {
+  background: linear-gradient(135deg, var(--vc-green-dark), var(--vc-green));
+  color: #fff;
+  border-radius: 18px;
+}

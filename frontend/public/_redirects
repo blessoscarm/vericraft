@@ -1,0 +1,6 @@
+# SPA fallback: rewrite any unknown route to index.html so client-side
+# (BrowserRouter) deep links and page refreshes don't return 404.
+# Netlify / Cloudflare Pages / many static hosts honor this file.
+# (If you serve the SPA from the Flask backend instead, this is unnecessary —
+#  the backend's catch-all already returns index.html.)
+/*    /index.html   200

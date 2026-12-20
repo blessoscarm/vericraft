@@ -1,0 +1,62 @@
+# Render.com deployment manifest for the VeriCraft Flask API.
+# Database uses Render Postgres; you can also paste a Supabase Postgres
+# connection string into DATABASE_URL instead.
+services:
+  - type: web
+    name: vericraft-api
+    runtime: python
+    plan: starter
+    region: frankfurt
+    branch: main
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn run:app --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    # Run DB migrations on each deploy before the service starts.
+    releaseCommand: FLASK_APP=run:app flask db upgrade
+    healthCheckPath: /api/health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: FLASK_APP
+        value: run:app
+      - key: DATABASE_URL
+        fromDatabase:
+          name: vericraft-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: FIELD_ENCRYPTION_KEY
+        generateValue: true
+      - key: USE_TALISMAN
+        value: "true"
+      # False because Render terminates TLS and checks health over HTTP.
+      # (HSTS is still sent via Talisman for real browsers.) Only set true if
+      # your proxy does NOT handle HTTPS termination.
+      - key: FORCE_HTTPS
+        value: "false"
+      - key: PAYMENT_SIMULATION
+        value: "false"
+      # The production backend now auto-adds FRONTEND_URL to its allowed CORS
+      # origins, so setting this one value is enough for the SPA to call the API.
+      # Replace with your real Supabase static URL (or custom domain).
+      - key: FRONTEND_URL
+        value: https://your-supabase-site.supabase.co
+      # Optional: set to "true" to have this single Render service ALSO serve the
+      # built SPA (frontend/dist). That removes the need for a separate static host
+      # AND any CORS/rewrite config (same-origin). Requires dist/ present at deploy.
+      - key: SERVE_FRONTEND
+        value: "false"
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: PAYSTACK_WEBHOOK_SECRET
+        sync: false
+      - key: RATELIMIT_STORAGE_URI
+        sync: false   # recommended: redis://...
+
+databases:
+  - name: vericraft-db
+    databaseName: vericraft
+    plan: starter
