@@ -3,7 +3,7 @@
 # connection string into DATABASE_URL instead.
 services:
   - type: web
-    name: vericraft-api
+    name: vericraft
     runtime: python
     plan: starter
     region: frankfurt
@@ -41,7 +41,7 @@ services:
       # origins, so setting this one value is enough for the SPA to call the API.
       # Replace with your real Supabase static URL (or custom domain).
       - key: FRONTEND_URL
-        value: https://your-supabase-site.supabase.co
+        value: https://vericraft-frontend.onrender.com
       # Optional: set to "true" to have this single Render service ALSO serve the
       # built SPA (frontend/dist). That removes the need for a separate static host
       # AND any CORS/rewrite config (same-origin). Requires dist/ present at deploy.
