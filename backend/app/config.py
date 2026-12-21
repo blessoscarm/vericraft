@@ -102,7 +102,7 @@ class DevelopmentConfig(Config):
     # Dev-only insecure fallbacks so the app boots without secrets.
     # PRODUCTION has no fallback — keys MUST be provided via environment.
     SECRET_KEY = os.environ.get("SECRET_KEY") or "dev-secret-change-me"
-    JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY") or "dev-jwt-secret-change-me"
+    JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY") or "dev-only-jwt-secret-change-me-use-at-least-32-bytes"
     SQLALCHEMY_DATABASE_URI = os.environ.get(
         "DATABASE_URL",
         "sqlite:///" + os.path.join(ROOT_DIR, "instance", "dev.db"),
@@ -121,8 +121,13 @@ class TestingConfig(Config):
     TESTING = True
     DEBUG = False
     SECRET_KEY = os.environ.get("SECRET_KEY") or "test-secret"
-    JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY") or "test-jwt-secret"
+    JWT_SECRET_KEY = os.environ.get("JWT_SECRET_KEY") or "test-only-jwt-secret-use-at-least-32-bytes"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
+    # Dedicated key for automated encryption tests.
+    FIELD_ENCRYPTION_KEY = (
+        os.environ.get("FIELD_ENCRYPTION_KEY")
+        or "MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA="
+    )
     PAYMENT_SIMULATION = True
     USE_TALISMAN = False
     # Use memory limiter for tests
